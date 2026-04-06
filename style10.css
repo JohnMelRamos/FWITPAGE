@@ -1,0 +1,115 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: url("bg.gif");
+
+}
+.settings-container {
+    background: transparent;
+    backdrop-filter:blur(10px) ;
+    width: 550px;
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.settings-container h1 {
+    text-align: center;
+    margin-bottom: 35px;
+    color: #333;
+    font-size: 38px;
+}
+
+.setting-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+}
+
+.setting-item label {
+    margin-bottom: 10px;
+    color: #555;
+    font-size: 18px;
+    font-weight: 600;
+}
+.setting-item input,
+.setting-item select {
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+    transition: border 0.3s;
+}
+
+.setting-item input:focus,
+.setting-item select:focus {
+    border-color: orange;
+}
+
+.checkbox-item {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+
+}
+.checkbox-item input {
+    width: 20px;
+    height: 20px;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: orange;
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 15px;
+}
+
+.save-btn:hover {
+    background: #357abd;
+}
+.Backbtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+
+.Backbtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+.yutta{
+        display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}

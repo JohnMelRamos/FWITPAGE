@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title> Student, Teacher & Admin Dashboards</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .Backbtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+.Backbtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: url(bg.gif);
+
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+             /* Light blue-white tint */
+            z-index: -1;
+        }
+
+        .app-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .role-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .role-btn {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border: none;
+            padding: 14px 34px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+            transition: all 0.25s ease;
+            color: #1e3a5f;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .role-btn i {
+            font-size: 1.3rem;
+        }
+
+        .role-btn.active {
+            background: #e86f06;
+            color: white;
+            box-shadow: 0 12px 20px -8px rgba(30, 58, 95, 0.5);
+            border-color: transparent;
+        }
+
+        .role-btn:not(.active):hover {
+            background: white;
+            transform: translateY(-3px);
+            border-color: #cbdde9;
+        }
+
+        /* ========== DASHBOARD PANELS ========== */
+        .dashboard-panel {
+            display: none;
+            animation: fadeSlideUp 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .dashboard-panel.active-panel {
+            display: block;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header & Greeting */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .greeting h2 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background:black;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .greeting p {
+            color: #2c4e6e;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* Stats Grid Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+            margin-bottom: 36px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 22px 20px;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+            background: white;
+            box-shadow: 0 20px 28px -12px rgba(0, 0, 0, 0.18);
+        }
+
+        .stat-icon {
+            width: 54px;
+            height: 54px;
+            background: #eef3fc;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.9rem;
+            color: #1e6f9f;
+        }
+
+        .stat-info h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a344c;
+        }
+
+        .stat-info p {
+            color: #54718f;
+            font-weight: 500;
+        }
+
+        /* Content Grid & Cards */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 28px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-radius: 32px;
+            padding: 1.6rem;
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 36px -14px rgba(0, 0, 0, 0.18);
+            background: white;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 2px solid #eef2f8;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+
+        .card-header i {
+            font-size: 1.8rem;
+            color: #c17709;
+        }
+
+        .card-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #1f3a4b;
+        }
+
+        .list-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f2f6;
+        }
+
+        .list-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-title {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .badge {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #1f6392;
+        }
+
+        .grade {
+            font-weight: 700;
+            color: #2b7a4b;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            border-radius: 20px;
+            height: 8px;
+            width: 100%;
+            margin-top: 8px;
+        }
+
+        .progress-fill {
+            background: #2c8f6e;
+            width: 0%;
+            height: 8px;
+            border-radius: 20px;
+        }
+
+        .btn-outline-sm {
+            background: transparent;
+            border: 1px solid #cbdde9;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: default;
+            color: #446d8c;
+            transition: 0.1s;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            text-align: left;
+            padding: 12px 6px;
+            border-bottom: 1px solid #eef2f8;
+        }
+
+        .admin-table th {
+            font-weight: 600;
+            color: #3a5a7a;
+        }
+
+        .status-active {
+            color: #1e7b48;
+            background: #e0f3e9;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        footer {
+            margin-top: 48px;
+            text-align: center;
+            color: #4a627a;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: rgba(255,255,240,0.3);
+            padding: 12px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        @media (max-width: 680px) {
+            body {
+                padding: 16px;
+            }
+            .role-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            .stat-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- Role Toggle Buttons (Student, Teacher, Admin) -->
+    <div class="role-tabs">
+                    <nav>
+            <a href="homep.html" class="Backbtn">Back</a>
+        </nav>
+        <button class="role-btn" data-role="student"><i class="fas fa-graduation-cap"></i> Student Dashboard</button>
+        <button class="role-btn" data-role="teacher"><i class="fas fa-chalkboard-user"></i> Teacher Dashboard</button>
+        <button class="role-btn" data-role="admin"><i class="fas fa-building-shield"></i> Admin Dashboard</button>
+    </div>
+
+    <!-- ========================= STUDENT DASHBOARD ========================= -->
+    <div id="studentPanel" class="dashboard-panel">
+        <div class="dashboard-header">
+            <div class="greeting">
+                <h2><i class="fas fa-smile-wink"></i> Hello, Emman</h2>
+                <p>Stay on track with your courses and upcoming deadlines 🎓</p>
+            </div>
+            <div class="btn-outline-sm" style="cursor:default"><i class="far fa-calendar-alt"></i> Spring 2026</div>
+        </div>
+        <!-- stats row -->
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-book-open"></i></div><div class="stat-info"><h3>6</h3><p>Enrolled Courses</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-tasks"></i></div><div class="stat-info"><h3>4</h3><p>Pending Assignments</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><h3>88.5%</h3><p>Overall Attendance</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-star"></i></div><div class="stat-info"><h3>3.7</h3><p>Current GPA</p></div></div>
+        </div>
+
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-clock"></i><h3>Upcoming Tasks</h3></div>
+                <div class="list-item"><span class="item-title">📘 Calculus II - Problem Set 5</span><span class="badge">Due: Apr 10, 2026</span></div>
+                <div class="list-item"><span class="item-title">🌍 World History - Essay Draft</span><span class="badge">Due: Apr 12, 2026</span></div>
+                <div class="list-item"><span class="item-title">💻 Web Dev - Portfolio Milestone</span><span class="badge">Due: Apr 15, 2026</span></div>
+                <div class="list-item"><span class="item-title">🧪 Physics Lab Report</span><span class="badge">Due: Apr 18, 2026</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-simple"></i><h3>Course Progress</h3></div>
+                <div><div class="list-item"><span>📐 Mathematics</span><span class="grade">74%</span></div><div class="progress-bar"><div class="progress-fill" style="width:74%"></div></div></div>
+                <div><div class="list-item"><span>📖 Literature</span><span class="grade">92%</span></div><div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div></div>
+                <div><div class="list-item"><span>💻 Programming Fundamentals</span><span class="grade">68%</span></div><div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div></div>
+                <div><div class="list-item"><span>🎨 Digital Design</span><span class="grade">85%</span></div><div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-medal"></i><h3>Recent Grades</h3></div>
+                <div class="list-item"><span>📊 Statistics Midterm</span><span class="grade">89 / 100 (B+)</span></div>
+                <div class="list-item"><span>✍️ English Composition</span><span class="grade">94 / 100 (A)</span></div>
+                <div class="list-item"><span>🔬 Biology Quiz</span><span class="grade">77 / 100 (C+)</span></div>
+                <div class="list-item"><span>💡 Critical Thinking Project</span><span class="grade">92 / 100 (A-)</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= TEACHER DASHBOARD ========================= -->
+    <div id="teacherPanel" class="dashboard-panel">
+        <div class="dashboard-header">
+            <div class="greeting">
+                <h2><i class="fas fa-chalkboard"></i> Welcome, Prof. James </h2>
+                <p>Manage courses, assignments, and student performance 📚</p>
+            </div>
+            <div class="btn-outline-sm"><i class="fas fa-school"></i> Spring Semester</div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3>112</h3><p>Total Students</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-book"></i></div><div class="stat-info"><h3>4</h3><p>Active Courses</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-pen-ruler"></i></div><div class="stat-info"><h3>8</h3><p>Pending Grading</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-calendar-week"></i></div><div class="stat-info"><h3>3</h3><p>Office Hours Today</p></div></div>
+        </div>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chalkboard-user"></i><h3>My Courses</h3></div>
+                <div class="list-item"><span><i class="fas fa-code"></i> CS101: Programming Basics</span><span class="badge">32 students</span></div>
+                <div class="list-item"><span><i class="fas fa-database"></i> Data Structures</span><span class="badge">28 students</span></div>
+                <div class="list-item"><span><i class="fas fa-globe"></i> Web Technologies</span><span class="badge">26 students</span></div>
+                <div class="list-item"><span><i class="fas fa-brain"></i> AI Fundamentals</span><span class="badge">26 students</span></div>
+                <div class="list-item" style="margin-top: 8px;"><span><i class="fas fa-plus-circle"></i> New Course Draft</span><span class="badge" style="background:#eef2fa;">+ Create</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-flag-checkered"></i><h3>Assignments to Review</h3></div>
+                <div class="list-item"><span>📌 CS101 - Python Project (12 submissions)</span><span class="badge">Due for grading</span></div>
+                <div class="list-item"><span>📌 Data Structures - BST Implementation (8)</span><span class="badge">Pending</span></div>
+                <div class="list-item"><span>📌 Web Tech - HTML/CSS Portfolio (15)</span><span class="badge">In review</span></div>
+                <div class="list-item"><span>📌 AI - Research Proposal (6)</span><span class="badge">Not started</span></div>
+                <div class="list-item"><button class="btn-outline-sm" style="margin-top: 10px; cursor:default;"><i class="fas-regular fa-pen-to-square"></i> Grade Center</button></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-line"></i><h3>Class Performance Snapshot</h3></div>
+                <div class="list-item"><span>📈 CS101 Avg Grade</span><span class="grade">78.4%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:78%; background:#4682b4;"></div></div>
+                <div class="list-item"><span>📊 Data Structures Avg</span><span class="grade">82.1%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:82%; background:#4682b4;"></div></div>
+                <div class="list-item"><span>🌐 Web Tech Participation</span><span class="grade">High</span></div>
+                <div class="list-item" style="margin-top: 8px;"><span><i class="fas-regular fa-message"></i> Recent feedback: positive reviews on lecture clarity</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= ADMIN DASHBOARD ========================= -->
+    <div id="adminPanel" class="dashboard-panel">
+        <div class="dashboard-header">
+            <div class="greeting">
+                <h2><i class="fas fa-user-tie"></i> Administrator · Victoria </h2>
+                <p>Platform overview, user management & system analytics </p>
+            </div>
+            <div class="btn-outline-sm"><i class="fas fa-chart-pie"></i> Real-time Metrics</div>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-user-graduate"></i></div><div class="stat-info"><h3>1,284</h3><p>Total Students</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-chalkboard"></i></div><div class="stat-info"><h3>48</h3><p>Teachers</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-layer-group"></i></div><div class="stat-info"><h3>156</h3><p>Active Courses</p></div></div>
+            <div class="stat-card"><div class="stat-icon"><i class="fas fa-check-circle"></i></div><div class="stat-info"><h3>97%</h3><p>System Uptime</p></div></div>
+        </div>
+        <div class="content-grid">
+            <div class="card">
+                <div class="card-header"><i class="fas fa-users-between"></i><h3>Recent User Activity</h3></div>
+                <div class="list-item"><span><i class="fas fa-user-plus"></i> 12 new student registrations</span><span class="badge">Today</span></div>
+                <div class="list-item"><span><i class="fas fa-chalkboard"></i> 3 new teacher accounts created</span><span class="badge">Yesterday</span></div>
+                <div class="list-item"><span><i class="fas fa-door-open"></i> Course "Data Science 101" launched</span><span class="badge">Apr 02</span></div>
+                <div class="list-item"><span><i class="fas fa-flag"></i> Academic report generated</span><span class="badge">Apr 01</span></div>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-school-circle-check"></i><h3>System Management</h3></div>
+                <table class="admin-table">
+                    <thead><tr><th>Entity</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <tr><td>Departments</td><td><span class="status-active">8 active</span></td><td><i class="fas fa-edit" style="color:#6c8fae;"></i></td></tr>
+                        <tr><td>Pending Verifications</td><td><span class="badge">14 requests</span></td><td><i class="fas fa-check-double"></i></td></tr>
+                        <tr><td>Announcements</td><td>Live: 2</td><td><i class="fas fa-bullhorn"></i></td></tr>
+                        <tr><td>Backup & Logs</td><td>Last: Apr 03, 2026</td><td><i class="fas fa-database"></i></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <div class="card-header"><i class="fas fa-chart-column"></i><h3>Platform Insights</h3></div>
+                <div class="list-item"><span>📊 Daily Active Users</span><span class="grade">892</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:89%"></div></div>
+                <div class="list-item"><span>📚 Course Completion Rate</span><span class="grade">76%</span></div>
+                <div class="progress-bar"><div class="progress-fill" style="width:76%"></div></div>
+                <div class="list-item"><span><i class="fas fa-trophy"></i> Top Department: Computer Science</span><span class="badge">+18% growth</span></div>
+                <div class="list-item" style="margin-top: 12px;"><span><i class="fas fa-cog"></i> Server Health: Excellent</span><i class="fas fa-heart" style="color:#4c9f70;"></i></div>
+            </div>
+        </div>
+        <div style="margin-top: 24px; background: rgba(255,255,255,0.92); border-radius: 32px; padding: 18px 24px; border:1px solid rgba(255,255,255,0.7); backdrop-filter: blur(3px);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap:wrap;">
+                <span><i class="fas fa-shield-alt"></i> <strong>Admin Tools:</strong> Manage users, enrollments, financial reports</span>
+                <span class="badge" style="background:#2c5f8a; color:white;">Full Access</span>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-chalkboard"></i> | Student • Teacher • Admin
+    </footer>
+</div>
+
+<script>
+    // ========== ROLE SWITCHING LOGIC ==========
+    const studentPanel = document.getElementById('studentPanel');
+    const teacherPanel = document.getElementById('teacherPanel');
+    const adminPanel = document.getElementById('adminPanel');
+    const roleBtns = document.querySelectorAll('.role-btn');
+
+    function setActiveRole(role) {
+        // Hide all panels
+        studentPanel.classList.remove('active-panel');
+        teacherPanel.classList.remove('active-panel');
+        adminPanel.classList.remove('active-panel');
+        
+        // Show selected
+        if (role === 'student') studentPanel.classList.add('active-panel');
+        else if (role === 'teacher') teacherPanel.classList.add('active-panel');
+        else if (role === 'admin') adminPanel.classList.add('active-panel');
+        
+        // Update button active styles
+        roleBtns.forEach(btn => {
+            const btnRole = btn.getAttribute('data-role');
+            if (btnRole === role) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+        
+        // Save preference locally
+        localStorage.setItem('edu_dashboard_role', role);
+    }
+
+    // Attach click handlers
+    roleBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const role = btn.getAttribute('data-role');
+            setActiveRole(role);
+        });
+    });
+    
+    // Initialize dashboard from localStorage or default to student
+    const savedRole = localStorage.getItem('edu_dashboard_role');
+    if (savedRole && (savedRole === 'student' || savedRole === 'teacher' || savedRole === 'admin')) {
+        setActiveRole(savedRole);
+    } else {
+        setActiveRole('student');
+    }
+    
+    // Additional small effect: console log to confirm background GIF integration
+    console.log('✅ EduDash fully loaded with animated GIF background + overlay | Role switching active');
+</script>
+</body>
+</html>

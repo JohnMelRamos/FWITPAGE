@@ -1,0 +1,60 @@
+
+        .Backbtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+.Backbtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+body{
+    background: url("bg.gif");
+}
+nav a{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+nav a:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+.cocon{
+    display:flex;
+    align-items: center;
+    justify-content: space-around;
+
+
+}
+h1{
+    text-align: center;
+}

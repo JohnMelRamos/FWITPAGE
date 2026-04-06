@@ -1,0 +1,372 @@
+/*Backbtn*/
+.Backbtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+
+.Backbtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+*{
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+.a2{
+    font-size: 30px;
+    position: relative;
+    width: max-content;
+    color: white;
+
+
+}
+
+body{
+     background:url("bg.gif");
+}
+.lo{
+
+    background-repeat: no-repeat;
+    background-size:cover;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    
+}
+
+.container{
+    
+    border: 1px solid white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding:20px;
+    background:transparent;
+    backdrop-filter: blur(15px);
+    width: 400px;
+
+
+}
+.container1{
+    
+    border: 1px solid white;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding:20px;
+    background:transparent;
+    backdrop-filter: blur(15px);
+    width: 400px;
+    
+
+
+}
+.wqr{
+        display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inbox{
+    position: relative;
+    width: 310px;
+    margin: 30px 0;
+    border-bottom: 2px solid white;
+
+ 
+
+}
+.inbox label{
+    position: absolute;
+    font-size: 1em;
+    color: white;
+    pointer-events: none;
+    top:16px;
+    left:5px;
+    transition: 1s;
+    
+    
+}
+.inbox input:focus~label,
+.inbox input:valid~label{
+    top:-10px;
+
+}
+.inbox input{
+    background: transparent;
+    width: 100%;
+    height: 50px;
+    border: none;
+    font-size:16px;
+    border: none;
+    outline: none;
+    color: white;
+      letter-spacing: 3px;
+    
+
+}
+.inbox img{
+    width: 30px;
+    height: 30px;
+    position: absolute;
+    top:16px;
+    right:5px;
+}
+
+
+
+button{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    position: relative;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+
+
+}
+
+button:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+.chfpr{
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+
+    
+}
+.chfpr nav{
+    padding-left: 55px;
+}
+
+.fpas{
+position: relative;
+width: max-content;
+text-decoration: none;
+color: white;
+font-size: 16px;
+    padding: 5px;
+}
+
+.fpas::after{
+    content: '';
+    background:linear-gradient(45deg, white,orange, white,orange);
+    height: 2px;
+    width:0;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition:100ms;
+    
+}
+.fpas:hover::after{
+    width:100%;
+
+}
+.a1{
+color: white;
+font-size: 16px;
+text-decoration: none;
+}
+
+
+/*Homep*/
+body{
+    background:url(bg.gif);
+
+}
+header{
+    padding: 50px;
+}
+.intro{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding-top: 15px;
+
+
+}
+.intro img{
+    width:200px;
+    box-shadow: 5px 5px 10px black;
+
+}
+.headbtn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: linear-gradient(transparent,orange);
+    border-radius: 10px;
+    height: 5em;
+}
+
+.headbtn nav a{
+    display: inline-block;
+    text-decoration: none;
+    color: white;
+    padding: 15px;
+    font-size: 25px;
+    transition: all 1s ease;
+}
+
+.headbtn nav a:hover{
+    background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+    transform: translateY(-10px);
+}
+img{
+    width: 50px;
+    border-radius: 10px;
+}
+.bodybtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+
+.bodybtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
+.pad{
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+.a3{
+position: relative;
+width: max-content;
+text-decoration: none;
+color: black;
+font-size: 25px;
+padding: 5px;
+background: linear-gradient(to top, orange, transparent);
+
+}
+/*cal*/
+body{
+    background:url("bg.gif");
+    scroll-behavior: smooth;
+}
+.tab{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background:transparent;
+    backdrop-filter: blur(10px);
+    border: 1px solid black;
+    border-radius: 10px;
+    position:absolute;
+    padding: 40px;
+    box-shadow: 5px 5px  10px rgba(0, 0, 0, 6);
+}
+.asd{
+    padding: 500px;
+    position:relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.HD{
+    background: linear-gradient(90deg,#f48c06,yellow);
+    padding: 15px;
+    border-radius: 10px;
+
+}
+
+
+th{
+    padding: 10px;
+    text-align: center;
+    background: orange;
+    border-radius: 10px;
+    width: 4em;
+
+    
+}
+.th{
+    padding: 10px;
+    text-align: center;
+    background: #f48c06;
+    border-radius: 10px;
+    width: 4em;
+
+}
+td{
+    padding: 10px;
+    text-align: center;
+    border-radius: 5px;
+    width: 4em;
+    transition:all 0.5s ease-in 0s;
+}
+td:hover{
+    background-color: rgba(0, 0, 0, 0.4);
+    color:white;
+}
+
+
+
+.prevd{
+    color:gray;
+}
+.event{
+    padding-right: 550px;
+}
+.lis{
+    font-size: 20px;
+    background-color: orange;
+    padding: 10px;
+    border-radius: 15px;
+
+}

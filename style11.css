@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: url("bg.gif");
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px;
+}
+
+.inbox-container {
+    width: 1100px;
+    background: #ffffff;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+}
+
+.inbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 35px 45px;
+    background: orange;
+    color: white;
+}
+
+.inbox-header h1 {
+    font-size: 42px;
+}
+
+.compose-btn {
+    background: white;
+    color: orange;
+    border: none;
+    padding: 16px 28px;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.compose-btn:hover {
+    background: #dfe9f7;
+}
+
+.message {
+    display: grid;
+    grid-template-columns: 220px 250px 1fr 120px;
+    align-items: center;
+    padding: 28px 40px;
+    border-bottom: 1px solid #e5e5e5;
+    transition: background 0.3s;
+    cursor: pointer;
+}
+
+.message:hover {
+    background: #f5f9ff;
+}
+
+.message.unread {
+    background: #f0f7ff;
+    font-weight: bold;
+}
+
+.sender {
+    color: #222;
+    font-size: 22px;
+}
+
+.subject {
+    color: #333;
+    font-size: 20px;
+}
+
+.preview {
+    color: #666;
+    font-size: 18px;
+    white-space: no;
+}
+.Backbtn{
+    font-size: 30px;
+    text-decoration: none;
+    border: 1px solid white;
+    color:white;
+    padding: 5px;
+    background-color: transparent;
+    width: 300px;
+    border-radius:30px ;
+    transition: color 1s ease 0s, background-color 1s ease 0s, transform 3s ease 3ms;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 10px;
+
+
+}
+
+.Backbtn:hover{
+    color: black;
+    background-color: white;
+	transform: translateY(-10px);
+}
